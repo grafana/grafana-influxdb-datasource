@@ -118,15 +118,23 @@ func TestParsingAsTimeSeriesWithoutTimeColumn(t *testing.T) {
 }
 
 func TestInfluxdbResponseParser(t *testing.T) {
-	t.Run("Influxdb response parser should handle invalid JSON", func(t *testing.T) {
-		result := ResponseParse(
-			io.NopCloser(strings.NewReader(`{ invalid }`)),
-			200,
-			generateQuery("Test raw query", "time_series", ""),
-		)
+	t.Run("Influxdb response parser reports an undecodable 2xx body as a downstream error", func(t *testing.T) {
+		for name, body := range map[string]string{
+			"invalid JSON": `{ invalid }`,
+			"empty body":   ``,
+		} {
+			t.Run(name, func(t *testing.T) {
+				result := ResponseParse(
+					io.NopCloser(strings.NewReader(body)),
+					200,
+					generateQuery("Test raw query", "time_series", ""),
+				)
 
-		require.Nil(t, result.Frames)
-		require.Error(t, result.Error)
+				require.Nil(t, result.Frames)
+				require.Error(t, result.Error)
+				require.Equal(t, backend.ErrorSourceDownstream, result.ErrorSource)
+			})
+		}
 	})
 
 	t.Run("Influxdb response parser with alias", func(t *testing.T) {
@@ -411,5 +419,29 @@ func TestInfluxdbResponseParser(t *testing.T) {
 	t.Run("Influxdb response parser parseNumber invalid type", func(t *testing.T) {
 		_, err := util.ParseTimestamp("hello")
 		require.Error(t, err)
+	})
+
+	t.Run("non-JSON error response includes HTTP status and body excerpt", func(t *testing.T) {
+		result := ResponseParse(
+			io.NopCloser(strings.NewReader("<html>502 Bad Gateway</html>")),
+			502,
+			generateQuery("Test raw query", "time_series", ""),
+		)
+
+		require.Nil(t, result.Frames)
+		require.EqualError(t, result.Error, "InfluxDB returned error: HTTP 502 Bad Gateway: <html>502 Bad Gateway</html>")
+		require.Equal(t, backend.ErrorSourceFromHTTPStatus(502), result.ErrorSource)
+	})
+
+	t.Run("2xx non-JSON response is classified as downstream", func(t *testing.T) {
+		result := ResponseParse(
+			io.NopCloser(strings.NewReader("not json")),
+			200,
+			generateQuery("Test raw query", "time_series", ""),
+		)
+
+		require.Nil(t, result.Frames)
+		require.EqualError(t, result.Error, "InfluxDB returned error: HTTP 200 OK: not json")
+		require.Equal(t, backend.ErrorSourceDownstream, result.ErrorSource)
 	})
 }
