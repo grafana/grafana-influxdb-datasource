@@ -247,7 +247,7 @@ func TestNewQueryDataResponse_WideTable(t *testing.T) {
 	times, _, err := array.FromJSON(
 		alloc,
 		&arrow.TimestampType{},
-		strings.NewReader(`["2023-01-01T00:00:00Z", "2023-01-01T00:00:01Z", "2023-01-01T00:00:02Z"]`),
+		strings.NewReader(`[1672531200000000000, 1672531201000000000, 1672531202000000000]`),
 	)
 	assert.NoError(t, err)
 	strs, _, err := array.FromJSON(
