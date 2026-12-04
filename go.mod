@@ -6,7 +6,7 @@ require (
 	github.com/apache/arrow-go/v18 v18.9.0
 	github.com/google/go-cmp v0.7.0
 	github.com/grafana/dsconfig/schema v0.0.14
-	github.com/grafana/dskit v0.0.0-20261202193507-213ab9a33770
+	github.com/grafana/dskit v0.0.0-20261204201228-1ed2ffae7a83
 	github.com/grafana/grafana-plugin-sdk-go v0.303.1
 	github.com/influxdata/influxdb-client-go/v2 v2.14.0
 	github.com/influxdata/influxql v1.4.1

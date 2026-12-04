@@ -132,8 +132,8 @@ github.com/grafana/dsconfig/dsconfig v0.0.13 h1:l3tdUbbmaNj9pCW2bEKQKPCa3eWsZ/fm
 github.com/grafana/dsconfig/dsconfig v0.0.13/go.mod h1:SawBC31Ajayyq9vuvIhsNfhy8a8s6rmIUdx+ScQDYs4=
 github.com/grafana/dsconfig/schema v0.0.14 h1:2bdjQkqan7WqSyVBPrI1FDa0Q2bzEmBFDRV3qdSp1Iw=
 github.com/grafana/dsconfig/schema v0.0.14/go.mod h1:Z0Jd0vN8Tc9rAu1mVo1f5kQJSaAPQ0obu4r+LFx1zhc=
-github.com/grafana/dskit v0.0.0-20261202193507-213ab9a33770 h1:cwkECRrWYB6OHdo5yoAvdWcw0iFwFqR/Cz5C+zCVwH8=
-github.com/grafana/dskit v0.0.0-20261202193507-213ab9a33770/go.mod h1:XACLBV89V/6aMi8lCKHTAFOHdA1WsKysYZsAK91fpek=
+github.com/grafana/dskit v0.0.0-20261204201228-1ed2ffae7a83 h1:eXk04MOCwULUfn2GHGkH9uGBWv1yAFvrQ2A6DuqB5Tg=
+github.com/grafana/dskit v0.0.0-20261204201228-1ed2ffae7a83/go.mod h1:3D08SW0OoDQZYcnVth3unW/bu+02eQ2Dvr/SiNMdsfI=
 github.com/grafana/grafana-plugin-sdk-go v0.303.1 h1:kYpR7UR/+XamtQa6ZrQHz5dy8Hf8wrslIbsBCor5Rqc=
 github.com/grafana/grafana-plugin-sdk-go v0.303.1/go.mod h1:vc4JtNC3DuqMkA5XH3hPEI5HdPkRMlmm9Agzglhuv4U=
 github.com/grafana/otel-profiling-go v0.7.0 h1:Q6CBLSgAnYmNQNNrj4ipG0S/K/K8iazA9E4kYRzZf0I=
