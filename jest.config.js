@@ -3,10 +3,12 @@
 // 2. Any wrong timezone handling could be hidden if we use UTC/GMT local time (which would happen in CI).
 process.env.TZ = 'Pacific/Easter'; // UTC-06:00 or UTC-05:00 depending on daylight savings
 
+const baseConfig = require('./.config/jest.config');
+
 module.exports = {
-  ...require('./.config/jest.config'),
+  ...baseConfig,
   moduleNameMapper: {
-    ...require('./.config/jest.config').moduleNameMapper,
+    ...baseConfig.moduleNameMapper,
     // Map monaco-editor exactly (not @monaco-editor/*) to prevent loading the
     // real ESM-only package in jsdom. Create src/__mocks__/monaco-editor.ts.
     '^monaco-editor$': '<rootDir>/src/__mocks__/monaco-editor.ts',
@@ -29,4 +31,10 @@ module.exports = {
       '@marcbachmann/cel-js',
     ]),
   ],
+  // d3-interpolate 3.0.2 ships only .mjs. The scaffolded transform matches
+  // .js/.ts, so Jest tries to load that file as CommonJS when Node cannot require() ESM.
+  transform: {
+    ...baseConfig.transform,
+    '^.+\\.mjs$': baseConfig.transform['^.+\\.(t|j)sx?$'],
+  },
 };
