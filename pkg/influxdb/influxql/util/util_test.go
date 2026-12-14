@@ -1,6 +1,7 @@
 package util
 
 import (
+	"encoding/json"
 	"testing"
 	"time"
 
@@ -22,6 +23,32 @@ func TestParseString(t *testing.T) {
 		expected := new("123")
 		result := ParseString(val)
 		require.Equal(t, expected, result)
+	})
+
+	t.Run("parse float64 without scientific notation", func(t *testing.T) {
+		val := float64(1000000)
+		expected := new("1000000")
+		result := ParseString(val)
+		require.Equal(t, expected, result)
+	})
+
+	t.Run("parse fractional float64", func(t *testing.T) {
+		val := float64(95.4)
+		expected := new("95.4")
+		result := ParseString(val)
+		require.Equal(t, expected, result)
+	})
+
+	t.Run("parse json.Number as its literal text", func(t *testing.T) {
+		val := json.Number("1000000")
+		expected := new("1000000")
+		result := ParseString(val)
+		require.Equal(t, expected, result)
+	})
+
+	t.Run("parse nil as nil", func(t *testing.T) {
+		result := ParseString(nil)
+		require.Nil(t, result)
 	})
 }
 
