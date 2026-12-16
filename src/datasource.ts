@@ -183,15 +183,11 @@ export default class InfluxDatasource extends DataSourceWithBackend<InfluxQuery,
     scopedVars: ScopedVars,
     filters?: AdHocVariableFilter[]
   ): InfluxQuery & SQLQuery {
-    const variables = scopedVars || {};
-
-    // We want to interpolate these variables on backend.
-    // The pre-calculated values are replaced with the variable strings.
-    variables.__interval = {
-      value: '$__interval',
-    };
-    variables.__interval_ms = {
-      value: '$__interval_ms',
+    // Keep interval macros for the backend without overwriting the panel's scoped variables.
+    const variables: ScopedVars = {
+      ...scopedVars,
+      __interval: { value: '$__interval' },
+      __interval_ms: { value: '$__interval_ms' },
     };
 
     if (this.version === InfluxVersion.Flux) {
@@ -270,7 +266,7 @@ export default class InfluxDatasource extends DataSourceWithBackend<InfluxQuery,
       expandedQuery.groupBy = query.groupBy.map((groupBy) => {
         return {
           ...groupBy,
-          params: groupBy.params?.map((param) => this.templateSrv.replace(param.toString(), undefined)),
+          params: groupBy.params?.map((param) => this.templateSrv.replace(param.toString(), scopedVars)),
         };
       });
     }
@@ -288,19 +284,16 @@ export default class InfluxDatasource extends DataSourceWithBackend<InfluxQuery,
 
     if (query.tags) {
       expandedQuery.tags = query.tags.map((tag) => {
-        // Remove the regex wrapper if the operator is not a regex operator
-        if (tag.operator !== '=~' && tag.operator !== '!~') {
-          tag.value = removeRegexWrapper(tag.value);
-        }
+        const tagValue = tag.operator === '=~' || tag.operator === '!~' ? tag.value : removeRegexWrapper(tag.value);
 
         return {
           ...tag,
           key: this.templateSrv.replace(tag.key, scopedVars),
           value: this.templateSrv.replace(
-            tag.value ?? '',
+            tagValue ?? '',
             scopedVars,
             (value: string | string[] = [], variable: QueryVariableModel) =>
-              this.interpolateQueryExpr(value, variable, tag.value)
+              this.interpolateQueryExpr(value, variable, tagValue)
           ),
         };
       });
