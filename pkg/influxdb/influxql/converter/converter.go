@@ -475,7 +475,6 @@ func handleTableFormatFirstField(rsp *backend.DataResponse, valueFields data.Fie
 		rsp.Frames[0].Fields = append(rsp.Frames[0].Fields, valueFields[0])
 		if columns[0] != "time" {
 			rsp.Frames[0].Fields[0].Name = columns[0]
-			rsp.Frames[0].Fields[0].Config = &data.FieldConfig{DisplayNameFromDS: columns[0]}
 		}
 	} else {
 		var i int
@@ -507,7 +506,6 @@ func handleTableFormatTagFields(rsp *backend.DataResponse, valueFields data.Fiel
 	for k, v := range tags {
 		if len(rsp.Frames[0].Fields) == ti {
 			tagField := data.NewField(k, nil, []*string{})
-			tagField.Config = &data.FieldConfig{DisplayNameFromDS: k}
 			rsp.Frames[0].Fields = append(rsp.Frames[0].Fields, tagField)
 		}
 		if firstSeries {
@@ -563,7 +561,6 @@ func handleTableFormatValueFields(rsp *backend.DataResponse, valueFields data.Fi
 		}
 
 		rsp.Frames[0].Fields[si].Name = columns[i]
-		rsp.Frames[0].Fields[si].Config = &data.FieldConfig{DisplayNameFromDS: columns[i]}
 		si++
 	}
 }

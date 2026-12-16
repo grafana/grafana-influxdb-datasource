@@ -48,9 +48,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "@cluster@name@"
             }
           },
           {
@@ -59,9 +56,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "mean"
             }
           },
           {
@@ -70,9 +64,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "sum"
             }
           }
         ]
