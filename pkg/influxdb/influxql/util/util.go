@@ -146,8 +146,19 @@ func ParseNumber(value any) *float64 {
 
 func ParseString(value any) *string {
 	switch val := value.(type) {
+	case nil:
+		return nil
 	case string:
 		return new(val)
+	case json.Number:
+		return new(val.String())
+	case float64:
+		return new(strconv.FormatFloat(val, 'f', -1, 64))
+	case *float64:
+		if val == nil {
+			return nil
+		}
+		return new(strconv.FormatFloat(*val, 'f', -1, 64))
 	default:
 		return new(fmt.Sprintf("%v", value))
 	}
