@@ -39,6 +39,19 @@ func TestParseString(t *testing.T) {
 		require.Equal(t, expected, result)
 	})
 
+	t.Run("parse nullable float64 pointer", func(t *testing.T) {
+		val := float64(1000000)
+		expected := new("1000000")
+		result := ParseString(&val)
+		require.Equal(t, expected, result)
+	})
+
+	t.Run("parse nil float64 pointer as nil", func(t *testing.T) {
+		var val *float64
+		result := ParseString(val)
+		require.Nil(t, result)
+	})
+
 	t.Run("parse json.Number as its literal text", func(t *testing.T) {
 		val := json.Number("1000000")
 		expected := new("1000000")
