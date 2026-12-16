@@ -50,9 +50,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "key"
             }
           },
           {
@@ -61,9 +58,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "value"
             }
           }
         ]

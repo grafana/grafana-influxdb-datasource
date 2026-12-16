@@ -57,9 +57,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "cpu"
             }
           },
           {
@@ -68,9 +65,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "mean"
             }
           },
           {
@@ -79,9 +73,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "min"
             }
           },
           {
@@ -90,9 +81,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "p90"
             }
           },
           {
@@ -101,9 +89,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "p95"
             }
           },
           {
@@ -112,9 +97,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "max"
             }
           }
         ]

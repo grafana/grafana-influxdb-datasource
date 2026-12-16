@@ -44,9 +44,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "name"
             }
           },
           {
@@ -55,9 +52,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "duration"
             }
           },
           {
@@ -66,9 +60,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "shardGroupDuration"
             }
           },
           {
@@ -77,9 +68,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "replicaN"
             }
           },
           {
@@ -88,9 +76,6 @@
             "typeInfo": {
               "frame": "bool",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "default"
             }
           }
         ]
