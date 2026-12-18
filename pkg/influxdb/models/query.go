@@ -24,12 +24,10 @@ func (query *Query) getRawQueryWithAdhocFilters() string {
 		return query.RawQuery
 	}
 
-	// If there's no where to be found (get it?), just append.
+	// If there's no where to be found (get it?), insert before clause keywords.
 	whereIndexes := regexpRawQueryWhere.FindAllStringIndex(query.RawQuery, -1)
 	if len(whereIndexes) == 0 {
-		query.RawQuery += " WHERE "
-		query.RawQuery += strings.Join(query.renderAdhocFilters(), " ")
-		return query.RawQuery
+		return insertAdhocFilters(query.RawQuery, strings.Join(query.renderAdhocFilters(), " "))
 	}
 
 	// Walk through raw query and determine if the 'WHERE' strings
@@ -57,9 +55,7 @@ func (query *Query) getRawQueryWithAdhocFilters() string {
 				return alteredQuery
 			}
 			if len(whereIndexes) == 0 {
-				query.RawQuery += " WHERE "
-				query.RawQuery += strings.Join(query.renderAdhocFilters(), " ")
-				return query.RawQuery
+				return insertAdhocFilters(query.RawQuery, strings.Join(query.renderAdhocFilters(), " "))
 			}
 			whereIndex, whereIndexes = whereIndexes[0], whereIndexes[1:]
 		}
@@ -68,10 +64,62 @@ func (query *Query) getRawQueryWithAdhocFilters() string {
 	return query.RawQuery
 }
 
+func insertAdhocFilters(rawQuery string, filters string) string {
+	lower := strings.ToLower(rawQuery)
+	inString := rune(0)
+	for i := 0; i < len(rawQuery); i++ {
+		ch := rune(rawQuery[i])
+		if inString != 0 {
+			if ch == '\\' && i+1 < len(rawQuery) {
+				i++
+				continue
+			}
+			if ch == inString {
+				inString = 0
+			}
+			continue
+		}
+		if ch == '\'' || ch == '"' {
+			inString = ch
+			continue
+		}
+		if !isIdentBoundary(lower, i) {
+			continue
+		}
+		for _, kw := range []string{"group by", "order by", "slimit", "limit", "offset", "tz", "fill"} {
+			if strings.HasPrefix(lower[i:], kw) && isIdentBoundaryEnd(lower, i+len(kw)) {
+				return strings.TrimRight(rawQuery[:i], " ") + " WHERE " + filters + " " + rawQuery[i:]
+			}
+		}
+	}
+	return rawQuery + " WHERE " + filters
+}
+
+func isIdentBoundary(s string, i int) bool {
+	if i == 0 {
+		return true
+	}
+	b := s[i-1]
+	return !(b >= 'a' && b <= 'z' || b >= '0' && b <= '9' || b == '_' || b == '.')
+}
+
+func isIdentBoundaryEnd(s string, i int) bool {
+	if i >= len(s) {
+		return true
+	}
+	b := s[i]
+	return !(b >= 'a' && b <= 'z' || b >= '0' && b <= '9' || b == '_' || b == '.')
+}
+
 func (query *Query) Build(queryContext *backend.QueryDataRequest) (string, error) {
 	var res string
+	rawQueryHasTimeFilter := strings.Contains(query.RawQuery, "$timeFilter")
 	if query.UseRawQuery && query.RawQuery != "" {
-		res = query.getRawQueryWithAdhocFilters()
+		if len(query.AdhocFilters) > 0 && rawQueryHasTimeFilter {
+			res = query.RawQuery
+		} else {
+			res = query.getRawQueryWithAdhocFilters()
+		}
 	} else {
 		res = query.renderSelectors(queryContext)
 		res += query.renderMeasurement()
@@ -87,7 +135,11 @@ func (query *Query) Build(queryContext *backend.QueryDataRequest) (string, error
 	intervalText := gtime.FormatInterval(query.Interval)
 	intervalMs := int64(query.Interval / time.Millisecond)
 
-	res = strings.ReplaceAll(res, "$timeFilter", query.renderTimeFilter(queryContext))
+	timeFilter := query.renderTimeFilter(queryContext)
+	if query.UseRawQuery && query.RawQuery != "" && len(query.AdhocFilters) > 0 && rawQueryHasTimeFilter {
+		timeFilter = timeFilter + " AND " + strings.Join(query.renderAdhocFilters(), " ")
+	}
+	res = strings.ReplaceAll(res, "$timeFilter", timeFilter)
 	res = strings.ReplaceAll(res, "$interval", intervalText)
 	res = strings.ReplaceAll(res, "$__interval_ms", strconv.FormatInt(intervalMs, 10))
 	res = strings.ReplaceAll(res, "$__interval", intervalText)
