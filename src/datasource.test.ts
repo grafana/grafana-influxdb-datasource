@@ -426,6 +426,29 @@ describe('interpolateQueryExpr', () => {
     expect(result.tags![0].value).toBe(templateVarValue);
     expect(result.adhocFilters![0].value).toBe(templateVarValue);
   });
+
+  it('does not mutate scoped vars or tag objects when applying template variables', () => {
+    const templateSrvStub = {
+      replace: jest.fn().mockImplementation((target?: string) => target ?? ''),
+    } as unknown as TemplateSrv;
+    const ds = getMockInfluxDS(getMockDSInstanceSettings(), templateSrvStub);
+    ds.version = InfluxVersion.InfluxQL;
+
+    const scopedVars = { host: { text: 'host', value: 'server-a' } };
+    const originalScopedVars = JSON.parse(JSON.stringify(scopedVars));
+    const query = {
+      ...mockInfluxQueryRequest(),
+      tags: [{ key: 'host', operator: '=', value: '/^$host$/' }],
+    } as unknown as InfluxQuery;
+    const originalTag = { ...query.tags![0] };
+
+    ds.applyTemplateVariables(query, scopedVars);
+    const [result] = ds.interpolateVariablesInQueries([query], scopedVars);
+
+    expect(scopedVars).toEqual(originalScopedVars);
+    expect(query.tags![0]).toEqual(originalTag);
+    expect(result.tags![0].value).toBe('$host');
+  });
 });
 
 describe('interpolateVariablesInQueries', () => {
