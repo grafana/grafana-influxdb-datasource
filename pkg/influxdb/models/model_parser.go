@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/grafana/grafana-plugin-sdk-go/backend"
@@ -69,7 +70,11 @@ func QueryParse(query backend.DataQuery, logger log.Logger) (*Query, error) {
 	if useRawQuery {
 		statement, err = influxql.ParseStatement(rawQuery)
 		if err != nil {
-			logger.Debug(fmt.Sprintf("Couldn't parse raw query: %v", err), "rawQuery", rawQuery)
+			sanitized := sanitizeRawQueryForParsing(rawQuery)
+			statement, err = influxql.ParseStatement(sanitized)
+			if err != nil {
+				logger.Warn(fmt.Sprintf("Couldn't parse raw query: %v", err), "rawQuery", rawQuery)
+			}
 		}
 	}
 
@@ -230,4 +235,14 @@ func parseGroupBy(model *simplejson.Json) ([]*QueryPart, error) {
 	}
 
 	return result, nil
+}
+
+func sanitizeRawQueryForParsing(rawQuery string) string {
+	replacer := strings.NewReplacer(
+		"$timeFilter", "time >= 0ms and time <= 1ms",
+		"$__interval_ms", "1000",
+		"$__interval", "1m",
+		"$interval", "1m",
+	)
+	return replacer.Replace(rawQuery)
 }

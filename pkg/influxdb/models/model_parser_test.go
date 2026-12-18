@@ -199,3 +199,15 @@ func TestInfluxdbQueryParser_Parse(t *testing.T) {
 		require.Equal(t, time.Millisecond*1, res.Interval)
 	})
 }
+
+func TestParseRawQueryWithMacroParsesShowTagValues(t *testing.T) {
+	modelJson := `{
+		"rawQuery": true,
+		"query": "SHOW TAG VALUES FROM \"cpu\" WITH KEY = \"host\" WHERE $timeFilter",
+		"resultFormat": "table"
+	}`
+
+	query, err := QueryParse(backend.DataQuery{JSON: []byte(modelJson)}, nil)
+	require.NoError(t, err)
+	require.NotNil(t, query.Statement)
+}
