@@ -443,3 +443,23 @@ func TestRawQueryWithAdhocFilters(t *testing.T) {
 		})
 	}
 }
+
+func TestRawQueryWithMultiValueAdhocFilters(t *testing.T) {
+	query := &Query{
+		RawQuery:    "SELECT \"gauge\" FROM \"a\".\"b\" WHERE time >= 123456780 and time <= 123456789",
+		UseRawQuery: true,
+		AdhocFilters: []*Tag{
+			{Key: "host", Operator: "=|", Values: []string{"a", "b"}},
+		},
+	}
+	actual := query.getRawQueryWithAdhocFilters()
+	require.Equal(t, "SELECT \"gauge\" FROM \"a\".\"b\" WHERE (\"host\" = 'a' OR \"host\" = 'b') AND time >= 123456780 and time <= 123456789", actual)
+	_, err := influxql.ParseStatement(actual)
+	require.NoError(t, err)
+
+	query.AdhocFilters = []*Tag{{Key: "host", Operator: "!=|", Values: []string{"a", "b"}}}
+	actual = query.getRawQueryWithAdhocFilters()
+	require.Equal(t, "SELECT \"gauge\" FROM \"a\".\"b\" WHERE (\"host\" != 'a' AND \"host\" != 'b') AND time >= 123456780 and time <= 123456789", actual)
+	_, err = influxql.ParseStatement(actual)
+	require.NoError(t, err)
+}
