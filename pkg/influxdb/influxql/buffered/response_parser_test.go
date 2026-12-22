@@ -445,3 +445,22 @@ func TestInfluxdbResponseParser(t *testing.T) {
 		require.Equal(t, backend.ErrorSourceDownstream, result.ErrorSource)
 	})
 }
+
+func TestTagOrderIsStable(t *testing.T) {
+	const response = `{"results":[{"series":[{"name":"cpu","columns":["time","mean"],"tags":{"region":"eu","host":"a","cpu":"cpu0"},"values":[[1700000000000,1]]}]}]}`
+
+	// Go randomizes map iteration, so parse many times to catch an unstable order.
+	for range 100 {
+		series := ResponseParse(io.NopCloser(strings.NewReader(response)), 200, generateQuery("Test raw query", "time_series", ""))
+		require.NoError(t, series.Error)
+		require.Equal(t, "cpu.mean { cpu: cpu0, host: a, region: eu }", series.Frames[0].Name)
+
+		table := ResponseParse(io.NopCloser(strings.NewReader(response)), 200, generateQuery("Test raw query", "table", ""))
+		require.NoError(t, table.Error)
+		tagColumns := make([]string, 0, 3)
+		for _, field := range table.Frames[0].Fields[1:4] {
+			tagColumns = append(tagColumns, field.Name)
+		}
+		require.Equal(t, []string{"cpu", "host", "region"}, tagColumns)
+	}
+}

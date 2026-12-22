@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
+	"slices"
 	"strconv"
 	"time"
 
@@ -504,7 +506,7 @@ func handleTableFormatTagFields(rsp *backend.DataResponse, valueFields data.Fiel
 	}
 	ti := 1
 	// We have the first field, so we should add tagField if there is any tag
-	for k, v := range tags {
+	for _, k := range slices.Sorted(maps.Keys(tags)) {
 		if len(rsp.Frames[0].Fields) == ti {
 			tagField := data.NewField(k, nil, []*string{})
 			tagField.Config = &data.FieldConfig{DisplayNameFromDS: k}
@@ -515,7 +517,7 @@ func handleTableFormatTagFields(rsp *backend.DataResponse, valueFields data.Fiel
 		}
 		var i int
 		for i < valueFields[0].Len() {
-			val := v[0:]
+			val := tags[k]
 			rsp.Frames[0].Fields[ti].Append(&val)
 			i++
 		}
