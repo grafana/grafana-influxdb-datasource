@@ -5,7 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -155,7 +157,7 @@ func newTimeField(rows []models.Row) *data.Field {
 func newTagField(rows []models.Row, labels data.Labels) []*data.Field {
 	fields := make([]*data.Field, 0, len(rows[0].Tags))
 
-	for key := range rows[0].Tags {
+	for _, key := range slices.Sorted(maps.Keys(rows[0].Tags)) {
 		tagField := data.NewField(key, labels, []*string{})
 		for _, row := range rows {
 			for range row.Values {

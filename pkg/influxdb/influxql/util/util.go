@@ -3,7 +3,9 @@ package util
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -84,7 +86,7 @@ func BuildFrameNameFromQuery(rowName, column string, tags map[string]string, fra
 	}
 	frameName = append(frameName, ' ', '{', ' ')
 	first := true
-	for k, v := range tags {
+	for _, k := range slices.Sorted(maps.Keys(tags)) {
 		if !first {
 			frameName = append(frameName, ',', ' ')
 		} else {
@@ -92,7 +94,7 @@ func BuildFrameNameFromQuery(rowName, column string, tags map[string]string, fra
 		}
 		frameName = append(frameName, k...)
 		frameName = append(frameName, ':', ' ')
-		frameName = append(frameName, v...)
+		frameName = append(frameName, tags[k]...)
 	}
 	return append(frameName, ' ', '}')
 }
