@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
-	"strconv"
 	"time"
 
 	"github.com/grafana/grafana-plugin-sdk-go/backend"
@@ -439,12 +438,7 @@ func handleTimeSeriesFormatWithoutTimeColumn(valueFields data.Fields, columns []
 		// Handle all CARDINALITY queries
 		var stringArray []*string
 		for _, v := range valueFields {
-			if f, ok := v.At(0).(*float64); ok {
-				str := strconv.FormatFloat(*f, 'f', -1, 64)
-				stringArray = append(stringArray, util.ParseString(str))
-			} else {
-				stringArray = append(stringArray, util.ParseString(v.At(0)))
-			}
+			stringArray = append(stringArray, util.ParseString(v.At(0)))
 		}
 		return data.NewFrame(measurement, data.NewField("Value", nil, stringArray))
 
