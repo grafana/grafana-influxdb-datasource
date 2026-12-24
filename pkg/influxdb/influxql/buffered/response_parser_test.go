@@ -445,3 +445,39 @@ func TestInfluxdbResponseParser(t *testing.T) {
 		require.Equal(t, backend.ErrorSourceDownstream, result.ErrorSource)
 	})
 }
+
+func TestResponseParseEmptyResults(t *testing.T) {
+	emptyBodies := []struct {
+		name string
+		body string
+	}{
+		{name: "empty results array", body: `{"results":[]}`},
+		{name: "null results", body: `{"results":null}`},
+		{name: "empty object", body: `{}`},
+	}
+
+	for _, tc := range emptyBodies {
+		t.Run(tc.name, func(t *testing.T) {
+			result := ResponseParse(
+				io.NopCloser(strings.NewReader(tc.body)),
+				200,
+				generateQuery("Test raw query", "time_series", ""),
+			)
+
+			require.NoError(t, result.Error)
+			require.Empty(t, result.Frames)
+		})
+	}
+
+	t.Run("code and message envelope on 2xx is a downstream error", func(t *testing.T) {
+		result := ResponseParse(
+			io.NopCloser(strings.NewReader(`{"code":"bad_request","message":"something broke"}`)),
+			200,
+			generateQuery("Test raw query", "time_series", ""),
+		)
+
+		require.EqualError(t, result.Error, "something broke")
+		require.Equal(t, backend.ErrorSourceDownstream, result.ErrorSource)
+		require.Empty(t, result.Frames)
+	})
+}

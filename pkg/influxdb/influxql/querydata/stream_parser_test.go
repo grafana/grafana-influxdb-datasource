@@ -233,3 +233,41 @@ func TestStreamingParserTopLevelErrorIsDownstream(t *testing.T) {
 	require.Equal(t, backend.ErrorSourceDownstream, rsp.ErrorSource)
 	require.Equal(t, data.Frames(nil), rsp.Frames)
 }
+
+func TestStreamingParserEmptyResults(t *testing.T) {
+	emptyBodies := []struct {
+		name string
+		body string
+	}{
+		{name: "empty results array", body: `{"results":[]}`},
+		{name: "null results", body: `{"results":null}`},
+		{name: "empty object", body: `{}`},
+	}
+
+	for _, tc := range emptyBodies {
+		t.Run(tc.name, func(t *testing.T) {
+			rsp := ResponseParse(
+				io.NopCloser(strings.NewReader(tc.body)),
+				200,
+				generateQuery("Test raw query", "time_series", ""),
+			)
+
+			require.NotNil(t, rsp)
+			require.NoError(t, rsp.Error)
+			require.Empty(t, rsp.Frames)
+		})
+	}
+
+	t.Run("code and message envelope on 2xx is a downstream error", func(t *testing.T) {
+		rsp := ResponseParse(
+			io.NopCloser(strings.NewReader(`{"code":"bad_request","message":"something broke"}`)),
+			200,
+			generateQuery("Test raw query", "time_series", ""),
+		)
+
+		require.NotNil(t, rsp)
+		require.EqualError(t, rsp.Error, "something broke")
+		require.Equal(t, backend.ErrorSourceDownstream, rsp.ErrorSource)
+		require.Empty(t, rsp.Frames)
+	})
+}

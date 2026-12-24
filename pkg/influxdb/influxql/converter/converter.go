@@ -60,7 +60,7 @@ l1Fields:
 			if err != nil {
 				return rspErr(err)
 			}
-			return rspErr(fmt.Errorf("%s", v))
+			return &backend.DataResponse{Error: fmt.Errorf("%s", v), ErrorSource: backend.ErrorSourceDownstream}
 		case "":
 			break l1Fields
 		default:
@@ -76,6 +76,13 @@ l1Fields:
 				}
 			}
 		}
+	}
+
+	if rsp == nil {
+		// No "results" (or "error") key was present, e.g. a `{}` body.
+		// Return an empty response instead of nil so callers never
+		// have to nil-check a successful parse.
+		return &backend.DataResponse{Frames: make(data.Frames, 0)}
 	}
 
 	return rsp
