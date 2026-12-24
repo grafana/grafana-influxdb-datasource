@@ -1,6 +1,8 @@
 package converter
 
 import (
+	"io"
+	"os"
 	"strings"
 	"testing"
 
@@ -144,4 +146,27 @@ func TestLaterSeriesWithoutValuesDoesNotReuseThePreviousPoints(t *testing.T) {
 	assert.Equal(t, "server-b", rsp.Frames[1].Fields[1].Labels["host"])
 	assert.Equal(t, 0, rsp.Frames[1].Fields[0].Len())
 	assert.Equal(t, 0, rsp.Frames[1].Fields[1].Len())
+}
+
+func TestUnsupportedKeysAreNotWrittenToStdout(t *testing.T) {
+	query := &models.Query{RawQuery: "SELECT value FROM cpu", ResultFormat: "time_series"}
+	body := `{"bogusRoot":1,"results":[{"series":[{"name":"cpu","columns":["time","value"],"values":[[1000,42.5]],"bogusSeries":true}]}]}`
+
+	orig := os.Stdout
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	os.Stdout = w
+
+	iter := jsoniter.Parse(jsoniter.ConfigDefault, strings.NewReader(body), 1024)
+	rsp := ReadInfluxQLStyleResult(iter, query)
+
+	require.NoError(t, w.Close())
+	os.Stdout = orig
+	captured, err := io.ReadAll(r)
+	require.NoError(t, err)
+	require.NoError(t, r.Close())
+
+	require.NotNil(t, rsp)
+	require.NoError(t, rsp.Error)
+	assert.Empty(t, captured, "diagnostics must go to the logger, not stdout")
 }

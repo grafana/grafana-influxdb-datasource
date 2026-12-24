@@ -65,8 +65,7 @@ l1Fields:
 			break l1Fields
 		default:
 			v, err := iter.Read()
-			// TODO: log this properly
-			fmt.Printf("[ROOT] unsupported key: %s / %v\n\n", l1Field, v)
+			slog.Warn("unsupported key in InfluxQL response", "scope", "root", "key", l1Field, "value", v)
 			if err != nil {
 				if rsp != nil {
 					rsp.Error = err
@@ -188,7 +187,7 @@ func readSeries(iter *sdkjsoniter.Iterator, query *models.Query) *backend.DataRe
 				if err != nil {
 					return rspErr(err)
 				}
-				fmt.Printf("[Series] unsupported key: %s / %v\n", l1Field, v)
+				slog.Warn("unsupported key in InfluxQL response", "scope", "series", "key", l1Field, "value", v)
 			}
 		}
 
