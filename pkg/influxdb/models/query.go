@@ -161,6 +161,36 @@ func renderTags(tags []*Tag) []string {
 			return removeRegexWrappers(textValue, `'`), operator
 		}
 
+		escapedKey := fmt.Sprintf(`"%s"`, tag.Key)
+		if strings.HasSuffix(tag.Key, "::tag") {
+			escapedKey = fmt.Sprintf(`"%s"::tag`, strings.TrimSuffix(tag.Key, "::tag"))
+		}
+		if strings.HasSuffix(tag.Key, "::field") {
+			escapedKey = fmt.Sprintf(`"%s"::field`, strings.TrimSuffix(tag.Key, "::field"))
+		}
+
+		if tag.Operator == "=|" || tag.Operator == "!=|" {
+			values := tag.Values
+			if len(values) == 0 && tag.Value != "" {
+				values = []string{tag.Value}
+			}
+			op := "="
+			joiner := " OR "
+			if tag.Operator == "!=|" {
+				op = "!="
+				joiner = " AND "
+			}
+			parts := make([]string, 0, len(values))
+			for _, v := range values {
+				parts = append(parts, fmt.Sprintf("%s %s '%s'", escapedKey, op, escapeStringValue(removeRegexWrappers(v, ""))))
+			}
+			if len(parts) == 0 {
+				parts = append(parts, fmt.Sprintf("%s %s '%s'", escapedKey, op, escapeStringValue(removeRegexWrappers(tag.Value, ""))))
+			}
+			res = append(res, fmt.Sprintf("%s(%s)", str, strings.Join(parts, joiner)))
+			continue
+		}
+
 		// quote value unless regex or number
 		var textValue string
 		switch tag.Operator {
@@ -172,16 +202,6 @@ func renderTags(tags []*Tag) []string {
 			textValue, tag.Operator = isOperatorTypeHandler(tag)
 		default:
 			textValue = fmt.Sprintf("'%s'", escapeStringValue(removeRegexWrappers(tag.Value, "")))
-		}
-
-		escapedKey := fmt.Sprintf(`"%s"`, tag.Key)
-
-		if strings.HasSuffix(tag.Key, "::tag") {
-			escapedKey = fmt.Sprintf(`"%s"::tag`, strings.TrimSuffix(tag.Key, "::tag"))
-		}
-
-		if strings.HasSuffix(tag.Key, "::field") {
-			escapedKey = fmt.Sprintf(`"%s"::field`, strings.TrimSuffix(tag.Key, "::field"))
 		}
 
 		res = append(res, fmt.Sprintf(`%s%s %s %s`, str, escapedKey, tag.Operator, textValue))

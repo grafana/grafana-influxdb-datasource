@@ -27,10 +27,11 @@ type Query struct {
 }
 
 type Tag struct {
-	Key       string
-	Operator  string
-	Value     string
-	Condition string
+	Key       string   `json:"key"`
+	Operator  string   `json:"operator"`
+	Value     string   `json:"value"`
+	Values    []string `json:"values,omitempty"`
+	Condition string   `json:"condition"`
 }
 
 type Select []QueryPart

@@ -162,9 +162,12 @@ func parseTags(model *simplejson.Json) ([]*Tag, error) {
 			return nil, err
 		}
 
-		tag.Value, err = tagJson.Get("value").String()
-		if err != nil {
-			return nil, err
+		if value, err := tagJson.Get("value").String(); err == nil {
+			tag.Value = value
+		}
+
+		if values, err := tagJson.Get("values").StringArray(); err == nil {
+			tag.Values = values
 		}
 
 		operator, err := tagJson.Get("operator").String()
@@ -175,6 +178,10 @@ func parseTags(model *simplejson.Json) ([]*Tag, error) {
 		condition, err := tagJson.Get("condition").String()
 		if err == nil {
 			tag.Condition = condition
+		}
+
+		if tag.Value == "" && len(tag.Values) == 0 {
+			return nil, fmt.Errorf("tag value is missing")
 		}
 
 		result = append(result, tag)
