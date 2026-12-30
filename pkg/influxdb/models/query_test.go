@@ -1,4 +1,4 @@
-package models
+﻿package models
 
 import (
 	"fmt"
@@ -393,14 +393,14 @@ func TestRawQueryWithAdhocFilters(t *testing.T) {
 		},
 		{
 			Name:          "multi-byte chars, single filter",
-			RawQuery:      `SELECT "gauge" as "世界" FROM "a"."b"`,
-			ExpectedQuery: `SELECT "gauge" as "世界" FROM "a"."b" WHERE "lol" = 'sob'`,
+			RawQuery:      `SELECT "gauge" as "ä¸–ç•Œ" FROM "a"."b"`,
+			ExpectedQuery: `SELECT "gauge" as "ä¸–ç•Œ" FROM "a"."b" WHERE "lol" = 'sob'`,
 			AdhocFilters:  []*Tag{adhocFilter},
 		},
 		{
 			Name:          "multi-byte chars, single filter, existing where condition",
-			RawQuery:      `SELECT "gauge" as "世界" FROM "a"."b" WHERE time >= 123456780 AND time <= 123456789`,
-			ExpectedQuery: `SELECT "gauge" as "世界" FROM "a"."b" WHERE "lol" = 'sob' AND time >= 123456780 AND time <= 123456789`,
+			RawQuery:      `SELECT "gauge" as "ä¸–ç•Œ" FROM "a"."b" WHERE time >= 123456780 AND time <= 123456789`,
+			ExpectedQuery: `SELECT "gauge" as "ä¸–ç•Œ" FROM "a"."b" WHERE "lol" = 'sob' AND time >= 123456780 AND time <= 123456789`,
 			AdhocFilters:  []*Tag{adhocFilter},
 		},
 		{
@@ -427,6 +427,18 @@ func TestRawQueryWithAdhocFilters(t *testing.T) {
 			ExpectedQuery: `SELECT "gauge" FROM "a"."b" WHERE "lol" = 'sob' AND "lol" = 'sob' AND time >= 123456780 AND time <= 123456789`,
 			AdhocFilters:  []*Tag{adhocFilter, adhocFilter},
 		},
+		{
+			Name:          "no where clause with group by",
+			RawQuery:      `SELECT mean("usage_idle") FROM "cpu" GROUP BY time(1m)`,
+			ExpectedQuery: `SELECT mean("usage_idle") FROM "cpu" WHERE "lol" = 'sob' GROUP BY time(1m)`,
+			AdhocFilters:  []*Tag{adhocFilter},
+		},
+		{
+			Name:          "no where clause with limit",
+			RawQuery:      `SELECT "value" FROM "cpu" LIMIT 10`,
+			ExpectedQuery: `SELECT "value" FROM "cpu" WHERE "lol" = 'sob' LIMIT 10`,
+			AdhocFilters:  []*Tag{adhocFilter},
+		},
 	}
 
 	for _, c := range cases {
@@ -443,3 +455,35 @@ func TestRawQueryWithAdhocFilters(t *testing.T) {
 		})
 	}
 }
+
+func TestRawQueryAdhocFiltersWithTimeFilterMacro(t *testing.T) {
+	query := &Query{
+		RawQuery:    "SELECT mean(\"usage_idle\") FROM \"cpu\" WHERE $timeFilter GROUP BY time($__interval)",
+		UseRawQuery: true,
+		AdhocFilters: []*Tag{{
+			Key:      "host",
+			Operator: "=",
+			Value:    "a",
+		}},
+	}
+	queryContext := &backend.QueryDataRequest{
+		Queries: []backend.DataQuery{
+			{
+				TimeRange: backend.TimeRange{
+					From: time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC),
+					To:   time.Date(2020, 1, 2, 0, 0, 0, 0, time.UTC),
+				},
+				Interval: time.Minute,
+			},
+		},
+	}
+
+	actualQuery, err := query.Build(queryContext)
+	require.NoError(t, err)
+	require.Contains(t, actualQuery, "\"host\" = 'a'")
+	require.Contains(t, actualQuery, "AND \"host\" = 'a'")
+	require.NotContains(t, actualQuery, "$timeFilter")
+	_, err = influxql.ParseStatement(actualQuery)
+	require.NoError(t, err)
+}
+
