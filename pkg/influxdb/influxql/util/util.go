@@ -44,7 +44,7 @@ func FormatFrameName(rowName, column string, tags map[string]string, query model
 		if aliasFormat == "col" {
 			return []byte(column)
 		}
-		if aliasFormat == "__interval" {
+		if aliasFormat == "__interval" || aliasFormat == "interval" {
 			return []byte(intervalText)
 		}
 		if aliasFormat == "__interval_ms" {
