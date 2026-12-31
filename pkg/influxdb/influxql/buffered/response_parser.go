@@ -310,11 +310,14 @@ func transformRowsForTimeSeries(rows []models.Row, query models.Query) data.Fram
 		}
 	}
 
-	if len(frames) > 0 {
-		frames[0].Meta = &data.FrameMeta{
-			ExecutedQueryString:    query.RawQuery,
-			PreferredVisualization: util.GetVisType(query.ResultFormat),
-		}
+	// Explore renders a frame without a preferred visualization as a table,
+	// so every frame needs the metadata. All frames of a query share it.
+	meta := &data.FrameMeta{
+		ExecutedQueryString:    query.RawQuery,
+		PreferredVisualization: util.GetVisType(query.ResultFormat),
+	}
+	for _, frame := range frames {
+		frame.Meta = meta
 	}
 
 	return frames

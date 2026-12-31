@@ -20,7 +20,14 @@
 //  
 //  
 //  
-//  Frame[1] 
+//  Frame[1] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu-total }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-----------------------+
@@ -33,7 +40,14 @@
 //  
 //  
 //  
-//  Frame[2] 
+//  Frame[2] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu-total }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-----------------------+
@@ -46,7 +60,14 @@
 //  
 //  
 //  
-//  Frame[3] 
+//  Frame[3] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu-total }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-----------------------+
@@ -59,7 +80,14 @@
 //  
 //  
 //  
-//  Frame[4] 
+//  Frame[4] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu-total }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-----------------------+
@@ -72,7 +100,14 @@
 //  
 //  
 //  
-//  Frame[5] 
+//  Frame[5] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu0 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -85,7 +120,14 @@
 //  
 //  
 //  
-//  Frame[6] 
+//  Frame[6] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu0 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -98,7 +140,14 @@
 //  
 //  
 //  
-//  Frame[7] 
+//  Frame[7] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu0 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -111,7 +160,14 @@
 //  
 //  
 //  
-//  Frame[8] 
+//  Frame[8] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu0 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -124,7 +180,14 @@
 //  
 //  
 //  
-//  Frame[9] 
+//  Frame[9] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu0 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -137,7 +200,14 @@
 //  
 //  
 //  
-//  Frame[10] 
+//  Frame[10] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu1 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -150,7 +220,14 @@
 //  
 //  
 //  
-//  Frame[11] 
+//  Frame[11] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu1 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -163,7 +240,14 @@
 //  
 //  
 //  
-//  Frame[12] 
+//  Frame[12] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu1 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -176,7 +260,14 @@
 //  
 //  
 //  
-//  Frame[13] 
+//  Frame[13] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu1 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -189,7 +280,14 @@
 //  
 //  
 //  
-//  Frame[14] 
+//  Frame[14] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu1 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -202,7 +300,14 @@
 //  
 //  
 //  
-//  Frame[15] 
+//  Frame[15] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu2 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -215,7 +320,14 @@
 //  
 //  
 //  
-//  Frame[16] 
+//  Frame[16] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu2 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -228,7 +340,14 @@
 //  
 //  
 //  
-//  Frame[17] 
+//  Frame[17] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu2 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -241,7 +360,14 @@
 //  
 //  
 //  
-//  Frame[18] 
+//  Frame[18] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu2 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -254,7 +380,14 @@
 //  
 //  
 //  
-//  Frame[19] 
+//  Frame[19] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu2 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -267,7 +400,14 @@
 //  
 //  
 //  
-//  Frame[20] 
+//  Frame[20] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu3 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+------------------+
@@ -280,7 +420,14 @@
 //  
 //  
 //  
-//  Frame[21] 
+//  Frame[21] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu3 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -293,7 +440,14 @@
 //  
 //  
 //  
-//  Frame[22] 
+//  Frame[22] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu3 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -306,7 +460,14 @@
 //  
 //  
 //  
-//  Frame[23] 
+//  Frame[23] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu3 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -319,7 +480,14 @@
 //  
 //  
 //  
-//  Frame[24] 
+//  Frame[24] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu3 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+------------------+
@@ -332,7 +500,14 @@
 //  
 //  
 //  
-//  Frame[25] 
+//  Frame[25] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu4 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -345,7 +520,14 @@
 //  
 //  
 //  
-//  Frame[26] 
+//  Frame[26] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu4 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -358,7 +540,14 @@
 //  
 //  
 //  
-//  Frame[27] 
+//  Frame[27] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu4 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -371,7 +560,14 @@
 //  
 //  
 //  
-//  Frame[28] 
+//  Frame[28] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu4 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -384,7 +580,14 @@
 //  
 //  
 //  
-//  Frame[29] 
+//  Frame[29] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu4 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -397,7 +600,14 @@
 //  
 //  
 //  
-//  Frame[30] 
+//  Frame[30] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu5 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+------------------+
@@ -410,7 +620,14 @@
 //  
 //  
 //  
-//  Frame[31] 
+//  Frame[31] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu5 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -423,7 +640,14 @@
 //  
 //  
 //  
-//  Frame[32] 
+//  Frame[32] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu5 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -436,7 +660,14 @@
 //  
 //  
 //  
-//  Frame[33] 
+//  Frame[33] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu5 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -449,7 +680,14 @@
 //  
 //  
 //  
-//  Frame[34] 
+//  Frame[34] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu5 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -462,7 +700,14 @@
 //  
 //  
 //  
-//  Frame[35] 
+//  Frame[35] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu6 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -475,7 +720,14 @@
 //  
 //  
 //  
-//  Frame[36] 
+//  Frame[36] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu6 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -488,7 +740,14 @@
 //  
 //  
 //  
-//  Frame[37] 
+//  Frame[37] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu6 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -501,7 +760,14 @@
 //  
 //  
 //  
-//  Frame[38] 
+//  Frame[38] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu6 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -514,7 +780,14 @@
 //  
 //  
 //  
-//  Frame[39] 
+//  Frame[39] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu6 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -527,7 +800,14 @@
 //  
 //  
 //  
-//  Frame[40] 
+//  Frame[40] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu7 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -540,7 +820,14 @@
 //  
 //  
 //  
-//  Frame[41] 
+//  Frame[41] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu7 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+------------------+
@@ -553,7 +840,14 @@
 //  
 //  
 //  
-//  Frame[42] 
+//  Frame[42] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu7 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -566,7 +860,14 @@
 //  
 //  
 //  
-//  Frame[43] 
+//  Frame[43] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu7 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -579,7 +880,14 @@
 //  
 //  
 //  
-//  Frame[44] 
+//  Frame[44] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu7 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -592,7 +900,14 @@
 //  
 //  
 //  
-//  Frame[45] 
+//  Frame[45] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu8 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+------------------+
@@ -605,7 +920,14 @@
 //  
 //  
 //  
-//  Frame[46] 
+//  Frame[46] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu8 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -618,7 +940,14 @@
 //  
 //  
 //  
-//  Frame[47] 
+//  Frame[47] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu8 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -631,7 +960,14 @@
 //  
 //  
 //  
-//  Frame[48] 
+//  Frame[48] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu8 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -644,7 +980,14 @@
 //  
 //  
 //  
-//  Frame[49] 
+//  Frame[49] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu8 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -657,7 +1000,14 @@
 //  
 //  
 //  
-//  Frame[50] 
+//  Frame[50] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean { cpu: cpu9 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -670,7 +1020,14 @@
 //  
 //  
 //  
-//  Frame[51] 
+//  Frame[51] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.min { cpu: cpu9 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+------------------+
@@ -683,7 +1040,14 @@
 //  
 //  
 //  
-//  Frame[52] 
+//  Frame[52] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p90 { cpu: cpu9 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -696,7 +1060,14 @@
 //  
 //  
 //  
-//  Frame[53] 
+//  Frame[53] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.p95 { cpu: cpu9 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -709,7 +1080,14 @@
 //  
 //  
 //  
-//  Frame[54] 
+//  Frame[54] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.max { cpu: cpu9 }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-------------------------------+-------------------+
@@ -774,6 +1152,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu-total }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -812,6 +1198,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu-total }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -850,6 +1244,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu-total }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -888,6 +1290,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu-total }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -926,6 +1336,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu0 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -964,6 +1382,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu0 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1002,6 +1428,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu0 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1040,6 +1474,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu0 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1078,6 +1520,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu0 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1116,6 +1566,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu1 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1154,6 +1612,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu1 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1192,6 +1658,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu1 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1230,6 +1704,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu1 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1268,6 +1750,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu1 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1306,6 +1796,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu2 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1344,6 +1842,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu2 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1382,6 +1888,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu2 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1420,6 +1934,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu2 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1458,6 +1980,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu2 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1496,6 +2026,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu3 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1534,6 +2072,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu3 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1572,6 +2118,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu3 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1610,6 +2164,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu3 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1648,6 +2210,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu3 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1686,6 +2256,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu4 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1724,6 +2302,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu4 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1762,6 +2348,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu4 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1800,6 +2394,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu4 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1838,6 +2440,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu4 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1876,6 +2486,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu5 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1914,6 +2532,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu5 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1952,6 +2578,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu5 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -1990,6 +2624,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu5 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2028,6 +2670,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu5 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2066,6 +2716,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu6 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2104,6 +2762,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu6 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2142,6 +2808,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu6 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2180,6 +2854,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu6 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2218,6 +2900,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu6 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2256,6 +2946,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu7 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2294,6 +2992,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu7 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2332,6 +3038,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu7 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2370,6 +3084,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu7 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2408,6 +3130,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu7 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2446,6 +3176,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu8 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2484,6 +3222,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu8 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2522,6 +3268,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu8 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2560,6 +3314,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu8 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2598,6 +3360,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu8 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2636,6 +3406,14 @@
     {
       "schema": {
         "name": "cpu.mean { cpu: cpu9 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2674,6 +3452,14 @@
     {
       "schema": {
         "name": "cpu.min { cpu: cpu9 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2712,6 +3498,14 @@
     {
       "schema": {
         "name": "cpu.p90 { cpu: cpu9 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2750,6 +3544,14 @@
     {
       "schema": {
         "name": "cpu.p95 { cpu: cpu9 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -2788,6 +3590,14 @@
     {
       "schema": {
         "name": "cpu.max { cpu: cpu9 }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",

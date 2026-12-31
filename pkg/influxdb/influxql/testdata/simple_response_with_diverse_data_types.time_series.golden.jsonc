@@ -21,7 +21,14 @@
 //  
 //  
 //  
-//  Frame[1] 
+//  Frame[1] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: Annotation.type
 //  Dimensions: 2 Fields by 2 Rows
 //  +-----------------------------------+-----------------+
@@ -35,7 +42,14 @@
 //  
 //  
 //  
-//  Frame[2] 
+//  Frame[2] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: Annotation.ASD
 //  Dimensions: 2 Fields by 2 Rows
 //  +-----------------------------------+------------------+
@@ -49,7 +63,14 @@
 //  
 //  
 //  
-//  Frame[3] 
+//  Frame[3] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: Annotation.details
 //  Dimensions: 2 Fields by 2 Rows
 //  +-----------------------------------+-----------------------------------------------------------+
@@ -114,6 +135,14 @@
     {
       "schema": {
         "name": "Annotation.type",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -151,6 +180,14 @@
     {
       "schema": {
         "name": "Annotation.ASD",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -188,6 +225,14 @@
     {
       "schema": {
         "name": "Annotation.details",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",

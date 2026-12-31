@@ -152,7 +152,7 @@ func TestInfluxdbResponseParser(t *testing.T) {
 			newField,
 		)
 		testFrame.Meta = &data.FrameMeta{PreferredVisualization: util.GraphVisType, ExecutedQueryString: "Test raw query"}
-		testFrameWithoutMeta := data.NewFrame("series alias",
+		secondFrame := data.NewFrame("series alias",
 			data.NewField("Time", nil,
 				[]time.Time{
 					time.Date(1970, 1, 1, 0, 0, 0, 111000000, time.UTC),
@@ -180,14 +180,14 @@ func TestInfluxdbResponseParser(t *testing.T) {
 				t.Errorf("Result mismatch (-want +got):\n%s", diff)
 			}
 			name = "alias sum"
-			testFrameWithoutMeta.Name = name
+			secondFrame.Name = name
 			newField = data.NewField("Value", labels, []*float64{
 				new(333.0),
 			})
-			testFrameWithoutMeta.Fields[1] = newField
-			testFrameWithoutMeta.Fields[1].Config = &data.FieldConfig{DisplayNameFromDS: name}
-			testFrameWithoutMeta.Meta = nil
-			if diff := cmp.Diff(testFrameWithoutMeta, result.Frames[1], data.FrameTestCompareOptions()...); diff != "" {
+			secondFrame.Fields[1] = newField
+			secondFrame.Fields[1].Config = &data.FieldConfig{DisplayNameFromDS: name}
+			secondFrame.Meta = testFrame.Meta
+			if diff := cmp.Diff(secondFrame, result.Frames[1], data.FrameTestCompareOptions()...); diff != "" {
 				t.Errorf("Result mismatch (-want +got):\n%s", diff)
 			}
 

@@ -99,8 +99,9 @@ func (e *Executor) parseResponse(ctx context.Context, res *http.Response, query 
 
 	resp := e.parse(res.Body, res.StatusCode, query)
 
-	if len(resp.Frames) > 0 {
-		resp.Frames[0].Meta.Custom = readCustomMetadata(res)
+	custom := readCustomMetadata(res)
+	for _, frame := range resp.Frames {
+		frame.Meta.Custom = custom
 	}
 
 	return *resp

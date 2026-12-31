@@ -20,7 +20,14 @@
 //  
 //  
 //  
-//  Frame[1] 
+//  Frame[1] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.upc.sum { @cluster@name@: Cluster@ }
 //  Dimensions: 2 Fields by 1 Rows
 //  +-----------------------------------+---------------------------------+
@@ -85,6 +92,14 @@
     {
       "schema": {
         "name": "cpu.upc.sum { @cluster@name@: Cluster@ }",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
