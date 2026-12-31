@@ -5,7 +5,7 @@ import { type TemplateSrv } from '@grafana/runtime';
 
 import { BROWSER_MODE_DISABLED_MESSAGE } from './constants';
 import type InfluxDatasource from './datasource';
-import { getMockDSInstanceSettings, getMockInfluxDS, mockBackendService } from './mocks/datasource';
+import { getMockDSInstanceSettings, getMockInfluxDS, mockBackendService, mockTemplateSrv } from './mocks/datasource';
 import { mockInfluxQueryRequest } from './mocks/request';
 import { mockInfluxFetchResponse, mockMetricFindQueryResponse } from './mocks/response';
 import { queryBuilder } from './test/helpers/queryVariableBuilder';
@@ -425,6 +425,54 @@ describe('interpolateQueryExpr', () => {
     const result = ds.applyTemplateVariables(mockInfluxQueryRequest() as unknown as InfluxQuery, {}, adhocFilter);
     expect(result.tags![0].value).toBe(templateVarValue);
     expect(result.adhocFilters![0].value).toBe(templateVarValue);
+  });
+});
+
+describe('InfluxQL variable interpolation', () => {
+  const templateSrv = mockTemplateSrv((target = '', scopedVars) =>
+    target.replace(/\$(\w+)/g, (match, name) => scopedVars?.[name]?.value ?? match)
+  );
+  const ds = getMockInfluxDS(getMockDSInstanceSettings(), templateSrv);
+
+  it('uses the group key of each repeated panel for the same query', () => {
+    const query = { refId: 'A', groupBy: [{ type: 'tag', params: ['$groupKey'] }] };
+
+    for (const key of ['host', 'region']) {
+      const result = ds.applyTemplateVariables(query, { groupKey: { value: key } });
+      expect(result.groupBy?.[0].params).toEqual([key]);
+    }
+  });
+
+  it('leaves interval macros for the backend without changing the request intervals', () => {
+    const scopedVars = { __interval: { value: '5m' }, __interval_ms: { value: 300000 } };
+    const query = {
+      refId: 'A',
+      groupBy: [{ type: 'time', params: ['$__interval'] }],
+      select: [[{ type: 'math', params: ['/ $__interval_ms'] }]],
+    };
+
+    const result = ds.applyTemplateVariables(query, scopedVars);
+
+    expect(result.groupBy?.[0].params).toEqual(['$__interval']);
+    expect(result.select?.[0][0].params).toEqual(['/ $__interval_ms']);
+    expect(scopedVars.__interval.value).toBe('5m');
+    expect(scopedVars.__interval_ms.value).toBe(300000);
+  });
+
+  it('strips the regex wrapper only from the interpolated equality filter', () => {
+    const query = {
+      refId: 'A',
+      tags: [
+        { key: 'host', operator: '=', value: '/^$host$/' },
+        { key: 'host', operator: '!~', value: '/^$host$/' },
+      ],
+    };
+
+    const [result] = ds.interpolateVariablesInQueries([query], { host: { value: 'server1' } });
+
+    expect(result.tags?.[0].value).toBe('server1');
+    expect(result.tags?.[1].value).toBe('/^server1$/');
+    expect(query.tags[0].value).toBe('/^$host$/');
   });
 });
 
