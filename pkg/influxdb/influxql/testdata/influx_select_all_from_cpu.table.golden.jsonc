@@ -51,9 +51,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "mean_usage_guest"
             }
           },
           {
@@ -62,9 +59,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "mean_usage_nice"
             }
           },
           {
@@ -73,9 +67,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "mean_usage_idle"
             }
           }
         ]

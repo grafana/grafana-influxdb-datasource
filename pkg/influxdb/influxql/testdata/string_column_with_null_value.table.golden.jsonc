@@ -50,9 +50,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "col_1_name"
             }
           }
         ]

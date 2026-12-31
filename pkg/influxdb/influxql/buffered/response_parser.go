@@ -163,7 +163,6 @@ func newTagField(rows []models.Row, labels data.Labels) []*data.Field {
 				tagField.Append(&value)
 			}
 		}
-		tagField.SetConfig(&data.FieldConfig{DisplayNameFromDS: key})
 		fields = append(fields, tagField)
 	}
 
@@ -261,7 +260,6 @@ func newValueFields(rows []models.Row, labels data.Labels, colIdxStart, colIdxEn
 				}
 			}
 
-			valueField.SetConfig(&data.FieldConfig{DisplayNameFromDS: row.Columns[colIdx]})
 		}
 		fields = append(fields, valueField)
 	}

@@ -56,9 +56,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "series_tag_2"
             }
           },
           {
@@ -67,9 +64,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "col_1_name"
             }
           },
           {
@@ -78,9 +72,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "timestamp"
             }
           },
           {
@@ -89,9 +80,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "c_name"
             }
           },
           {
@@ -100,9 +88,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "mem_used"
             }
           },
           {
@@ -111,9 +96,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "dbytes"
             }
           },
           {
@@ -122,9 +104,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "ubytes"
             }
           },
           {
@@ -133,9 +112,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "dused"
             }
           },
           {
@@ -144,9 +120,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "jitter"
             }
           },
           {
@@ -155,9 +128,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "free"
             }
           },
           {
@@ -166,9 +136,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "late"
             }
           },
           {
@@ -177,9 +144,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "core"
             }
           },
           {
@@ -188,9 +152,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "ploss"
             }
           },
           {
@@ -199,9 +160,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "idletime"
             }
           },
           {
@@ -210,9 +168,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "sol"
             }
           },
           {
@@ -221,9 +176,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "isp"
             }
           },
           {
@@ -232,9 +184,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "vpn"
             }
           }
         ]

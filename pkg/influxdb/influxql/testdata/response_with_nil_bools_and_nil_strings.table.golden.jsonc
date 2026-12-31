@@ -50,9 +50,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "datacenter"
             }
           },
           {
@@ -61,9 +58,6 @@
             "typeInfo": {
               "frame": "float64",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "mean"
             }
           },
           {
@@ -72,9 +66,6 @@
             "typeInfo": {
               "frame": "string",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "path"
             }
           },
           {
@@ -83,9 +74,6 @@
             "typeInfo": {
               "frame": "bool",
               "nullable": true
-            },
-            "config": {
-              "displayNameFromDS": "isActive"
             }
           }
         ]
