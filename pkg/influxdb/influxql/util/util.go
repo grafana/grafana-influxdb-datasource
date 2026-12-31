@@ -174,3 +174,10 @@ func GetVisType(resFormat string) data.VisType {
 		return GraphVisType
 	}
 }
+
+// IsWideFormat reports whether all series of a query are returned in one frame.
+// A logs response without a time column, such as SHOW DIAGNOSTICS, holds no log lines.
+func IsWideFormat(resFormat string, hasTimeColumn bool) bool {
+	visType := GetVisType(resFormat)
+	return visType == TableVisType || (visType == LogsVisType && hasTimeColumn)
+}
