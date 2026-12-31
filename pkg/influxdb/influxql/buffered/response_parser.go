@@ -77,7 +77,8 @@ func parse(buf io.Reader, statusCode int, query *models.Query) *backend.DataResp
 		}
 	}
 
-	if query.ResultFormat == "table" {
+	hasTimeColumn := len(result.Series) > 0 && len(result.Series[0].Columns) > 0 && result.Series[0].Columns[0] == "time"
+	if util.IsWideFormat(query.ResultFormat, hasTimeColumn) {
 		return &backend.DataResponse{Frames: transformRowsForTable(result.Series, *query)}
 	}
 
@@ -127,8 +128,16 @@ func transformRowsForTable(rows []models.Row, query models.Query) data.Frames {
 		newFrame.Fields = append(newFrame.Fields, newValueFields(rows, nil, 0, 1)...)
 	}
 
-	newFrame.Fields = append(newFrame.Fields, newTagField(rows, nil)...)
-	newFrame.Fields = append(newFrame.Fields, newValueFields(rows, nil, 1, conLen)...)
+	tagFields := newTagField(rows, nil)
+	valueFields := newValueFields(rows, nil, 1, conLen)
+	if util.GetVisType(query.ResultFormat) == util.LogsVisType {
+		// The logs view uses the first string field as the log line.
+		newFrame.Fields = append(newFrame.Fields, valueFields...)
+		newFrame.Fields = append(newFrame.Fields, tagFields...)
+	} else {
+		newFrame.Fields = append(newFrame.Fields, tagFields...)
+		newFrame.Fields = append(newFrame.Fields, valueFields...)
+	}
 
 	frames = append(frames, newFrame)
 	return frames

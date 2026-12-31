@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"time"
 
 	"github.com/grafana/grafana-plugin-sdk-go/backend"
@@ -175,7 +176,7 @@ func readSeries(iter *sdkjsoniter.Iterator, query *models.Query) *backend.DataRe
 				if err != nil {
 					return rspErr(err)
 				}
-				if util.GetVisType(query.ResultFormat) != util.TableVisType {
+				if !util.IsWideFormat(query.ResultFormat, hasTimeColumn) {
 					for i, v := range valueFields {
 						if v.Type() == data.FieldTypeNullableJSON { //nolint:staticcheck
 							maybeFixValueFieldType(valueFields, data.FieldTypeNullableFloat64, i)
@@ -195,7 +196,7 @@ func readSeries(iter *sdkjsoniter.Iterator, query *models.Query) *backend.DataRe
 			valueFields = padEmptySeriesFields(valueFields, columns)
 		}
 
-		if util.GetVisType(query.ResultFormat) == util.TableVisType {
+		if util.IsWideFormat(query.ResultFormat, hasTimeColumn) {
 			handleTableFormatFirstFrame(rsp, measurement, query)
 			handleTableFormatFirstField(rsp, valueFields, columns)
 			tableTagKeys = handleTableFormatTagFields(rsp, valueFields, tags, tableTagKeys)
@@ -214,6 +215,14 @@ func readSeries(iter *sdkjsoniter.Iterator, query *models.Query) *backend.DataRe
 		}
 	}
 
+	if len(rsp.Frames) > 0 && util.GetVisType(query.ResultFormat) == util.LogsVisType {
+		// The logs view uses the first string field as the log line, so move the
+		// tag fields, which the table format puts after the first field, to the end.
+		fields := rsp.Frames[0].Fields
+		firstValue := 1 + len(tableTagKeys)
+		rsp.Frames[0].Fields = slices.Concat(fields[:1], fields[firstValue:], fields[1:firstValue])
+	}
+
 	// if all values are null in a field, we convert the field type to NullableFloat64
 	// it is because of the consistency between buffer and stream parser
 	// also frontend probably will not interpret the nullableJson value
@@ -222,6 +231,7 @@ func readSeries(iter *sdkjsoniter.Iterator, query *models.Query) *backend.DataRe
 			if v.Type() == data.FieldTypeNullableJSON { //nolint:staticcheck
 				newField := data.NewFieldFromFieldType(data.FieldTypeNullableFloat64, 0)
 				newField.Name = v.Name
+				newField.Labels = v.Labels
 				newField.Config = v.Config
 				for k := 0; k < v.Len(); k++ {
 					newField.Append(nil)
@@ -407,7 +417,8 @@ func padEmptySeriesFields(valueFields data.Fields, columns []string) data.Fields
 		valueFields = append(valueFields, data.NewField("Time", nil, []time.Time{}))
 	}
 	for len(valueFields) < len(columns) {
-		field := data.NewFieldFromFieldType(data.FieldTypeNullableFloat64, 0)
+		// The type is unknown until a later series has a value for the column.
+		field := data.NewFieldFromFieldType(data.FieldTypeNullableJSON, 0) //nolint:staticcheck
 		field.Name = "Value"
 		valueFields = append(valueFields, field)
 	}
@@ -551,7 +562,12 @@ func handleTableFormatValueFields(rsp *backend.DataResponse, valueFields data.Fi
 					if valueFields[i].Type() != rsp.Frames[0].Fields[si].Type() {
 						maybeFixValueFieldType(rsp.Frames[0].Fields, valueFields[i].Type(), si)
 					}
-					rsp.Frames[0].Fields[si].Append(valueFields[i].At(vi))
+					if valueFields[i].Type() == rsp.Frames[0].Fields[si].Type() {
+						rsp.Frames[0].Fields[si].Append(valueFields[i].At(vi))
+					} else {
+						// The column has another type in an earlier series.
+						rsp.Frames[0].Fields[si].Append(nil)
+					}
 				}
 			}
 		}
