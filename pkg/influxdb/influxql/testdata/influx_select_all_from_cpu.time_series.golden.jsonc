@@ -23,7 +23,14 @@
 //  
 //  
 //  
-//  Frame[1] 
+//  Frame[1] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean_usage_nice
 //  Dimensions: 2 Fields by 4 Rows
 //  +-------------------------------+------------------+
@@ -39,7 +46,14 @@
 //  
 //  
 //  
-//  Frame[2] 
+//  Frame[2] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "Test raw query"
+//  }
 //  Name: cpu.mean_usage_idle
 //  Dimensions: 2 Fields by 4 Rows
 //  +-------------------------------+------------------+
@@ -110,6 +124,14 @@
     {
       "schema": {
         "name": "cpu.mean_usage_nice",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",
@@ -151,6 +173,14 @@
     {
       "schema": {
         "name": "cpu.mean_usage_idle",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "Test raw query"
+        },
         "fields": [
           {
             "name": "Time",

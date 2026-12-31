@@ -143,11 +143,12 @@ func ResponseParse(buf io.ReadCloser, statusCode int, query *models.Query) *back
 		return r
 	}
 
-	// The ExecutedQueryString can be viewed in QueryInspector in UI
-	for i, frame := range r.Frames {
-		if i == 0 {
-			frame.Meta = &data.FrameMeta{ExecutedQueryString: query.RawQuery, PreferredVisualization: util.GetVisType(query.ResultFormat)}
-		}
+	// The ExecutedQueryString can be viewed in QueryInspector in UI.
+	// Explore renders a frame without a preferred visualization as a table,
+	// so every frame needs the metadata. All frames of a query share it.
+	meta := &data.FrameMeta{ExecutedQueryString: query.RawQuery, PreferredVisualization: util.GetVisType(query.ResultFormat)}
+	for _, frame := range r.Frames {
+		frame.Meta = meta
 	}
 
 	return r

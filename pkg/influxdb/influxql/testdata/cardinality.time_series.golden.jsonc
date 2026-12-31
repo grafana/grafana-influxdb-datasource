@@ -20,7 +20,14 @@
 //  
 //  
 //  
-//  Frame[1] 
+//  Frame[1] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: disk
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -33,7 +40,14 @@
 //  
 //  
 //  
-//  Frame[2] 
+//  Frame[2] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: diskio
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -46,7 +60,14 @@
 //  
 //  
 //  
-//  Frame[3] 
+//  Frame[3] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: kernel
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -59,7 +80,14 @@
 //  
 //  
 //  
-//  Frame[4] 
+//  Frame[4] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: logs
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -72,7 +100,14 @@
 //  
 //  
 //  
-//  Frame[5] 
+//  Frame[5] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: mem
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -85,7 +120,14 @@
 //  
 //  
 //  
-//  Frame[6] 
+//  Frame[6] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: processes
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -98,7 +140,14 @@
 //  
 //  
 //  
-//  Frame[7] 
+//  Frame[7] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: swap
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -111,7 +160,14 @@
 //  
 //  
 //  
-//  Frame[8] 
+//  Frame[8] {
+//      "typeVersion": [
+//          0,
+//          0
+//      ],
+//      "preferredVisualisationType": "graph",
+//      "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+//  }
 //  Name: system
 //  Dimensions: 1 Fields by 1 Rows
 //  +-----------------+
@@ -160,6 +216,14 @@
     {
       "schema": {
         "name": "disk",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",
@@ -182,6 +246,14 @@
     {
       "schema": {
         "name": "diskio",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",
@@ -204,6 +276,14 @@
     {
       "schema": {
         "name": "kernel",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",
@@ -226,6 +306,14 @@
     {
       "schema": {
         "name": "logs",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",
@@ -248,6 +336,14 @@
     {
       "schema": {
         "name": "mem",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",
@@ -270,6 +366,14 @@
     {
       "schema": {
         "name": "processes",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",
@@ -292,6 +396,14 @@
     {
       "schema": {
         "name": "swap",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",
@@ -314,6 +426,14 @@
     {
       "schema": {
         "name": "system",
+        "meta": {
+          "typeVersion": [
+            0,
+            0
+          ],
+          "preferredVisualisationType": "graph",
+          "executedQueryString": "SHOW TAG VALUES CARDINALITY with key = \"host\""
+        },
         "fields": [
           {
             "name": "Value",

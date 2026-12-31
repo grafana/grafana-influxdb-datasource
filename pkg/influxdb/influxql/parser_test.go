@@ -11,6 +11,7 @@ import (
 
 	"github.com/grafana/grafana-influxdb-datasource/pkg/influxdb/influxql/buffered"
 	"github.com/grafana/grafana-influxdb-datasource/pkg/influxdb/influxql/querydata"
+	"github.com/grafana/grafana-influxdb-datasource/pkg/influxdb/influxql/util"
 	"github.com/grafana/grafana-influxdb-datasource/pkg/influxdb/models"
 )
 
@@ -92,4 +93,31 @@ func TestParseResponseStampsCustomMetadata(t *testing.T) {
 	require.NoError(t, dr.Error)
 	require.Len(t, dr.Frames, 1)
 	require.Equal(t, map[string]any{"region": "eu-west"}, dr.Frames[0].Meta.Custom)
+}
+
+func TestParseResponseSetsMetaOnEveryFrame(t *testing.T) {
+	body := `{"results":[{"statement_id":0,"series":[
+		{"name":"cpu","tags":{"host":"a"},"columns":["time","mean","max"],"values":[[1000,1,2]]},
+		{"name":"cpu","tags":{"host":"b"},"columns":["time","mean","max"],"values":[[1000,3,4]]}
+	]}]}`
+	header := http.Header{}
+	header.Set("x-grafana-meta-add-region", "eu-west")
+
+	for name, parse := range parserStrategies {
+		t.Run(name, func(t *testing.T) {
+			e := &Executor{parse: parse}
+			res := httpResponse(body, http.StatusOK, header)
+
+			dr := e.parseResponse(context.Background(), res, &models.Query{RefID: "A", RawQuery: "SELECT 1", ResultFormat: "time_series"})
+
+			require.NoError(t, dr.Error)
+			require.Len(t, dr.Frames, 4)
+			for _, frame := range dr.Frames {
+				require.NotNil(t, frame.Meta, frame.Name)
+				require.Equal(t, "SELECT 1", frame.Meta.ExecutedQueryString)
+				require.Equal(t, util.GraphVisType, frame.Meta.PreferredVisualization)
+				require.Equal(t, map[string]any{"region": "eu-west"}, frame.Meta.Custom)
+			}
+		})
+	}
 }
