@@ -17,6 +17,14 @@ var (
 	ErrInvalidQuery = errors.New("invalid InfluxDB query")
 )
 
+// Defaults for absent keys, as in src/influx_query_model.ts. The parts get their default params from NewQueryPart.
+var (
+	defaultSelect = []any{
+		[]any{map[string]any{"type": "field"}, map[string]any{"type": "mean"}},
+	}
+	defaultGroupBy = []any{map[string]any{"type": "time"}, map[string]any{"type": "fill"}}
+)
+
 type InfluxdbQueryParser struct{}
 
 func QueryParse(query backend.DataQuery, logger log.Logger) (*Query, error) {
@@ -93,8 +101,16 @@ func QueryParse(query backend.DataQuery, logger log.Logger) (*Query, error) {
 	}, nil
 }
 
+// arrayOrDefault returns def only when the key is absent or null, so an empty array keeps its meaning.
+func arrayOrDefault(value *simplejson.Json, def []any) []any {
+	if value.Interface() == nil {
+		return def
+	}
+	return value.MustArray()
+}
+
 func parseSelects(model *simplejson.Json) ([]*Select, error) {
-	selectObjs := model.Get("select").MustArray()
+	selectObjs := arrayOrDefault(model.Get("select"), defaultSelect)
 	result := make([]*Select, 0, len(selectObjs))
 
 	for _, selectObj := range selectObjs {
@@ -189,7 +205,11 @@ func parseQueryPart(model *simplejson.Json) (*QueryPart, error) {
 		return nil, err
 	}
 
+	// Absent or null params stay nil, which NewQueryPart replaces with the defaults.
 	var params []string
+	if model.Get("params").Interface() != nil {
+		params = []string{}
+	}
 	for _, paramObj := range model.Get("params").MustArray() {
 		param := simplejson.NewFromAny(paramObj)
 
@@ -217,7 +237,7 @@ func parseQueryPart(model *simplejson.Json) (*QueryPart, error) {
 }
 
 func parseGroupBy(model *simplejson.Json) ([]*QueryPart, error) {
-	groupBy := model.Get("groupBy").MustArray()
+	groupBy := arrayOrDefault(model.Get("groupBy"), defaultGroupBy)
 	result := make([]*QueryPart, 0, len(groupBy))
 	for _, groupObj := range groupBy {
 		groupJson := simplejson.NewFromAny(groupObj)

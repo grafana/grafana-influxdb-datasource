@@ -97,6 +97,56 @@ func TestExecutorExecute(t *testing.T) {
 	require.NotEmpty(t, res.Frames)
 }
 
+func TestExecutorExecuteSkipsEmptyQueries(t *testing.T) {
+	tests := []struct {
+		name string
+		json string
+	}{
+		{name: "builder query without a measurement", json: `{"refId": "A"}`},
+		{name: "builder query with an empty measurement", json: `{"measurement": "", "query": "SELECT value FROM cpu"}`},
+		{name: "raw query without text", json: `{"rawQuery": true}`},
+		{name: "raw query with empty text and a measurement", json: `{"rawQuery": true, "query": "", "measurement": "cpu"}`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dsInfo := &models.DatasourceInfo{
+				URL:      "http://influx.example",
+				HTTPMode: "POST",
+				HTTPClient: &http.Client{Transport: roundTripperFunc(func(*http.Request) (*http.Response, error) {
+					t.Error("unexpected request to InfluxDB")
+					return nil, errors.New("unexpected request")
+				})},
+			}
+			executor, err := NewExecutor(context.Background(), nil, dsInfo)
+			require.NoError(t, err)
+
+			res := executor.Execute(context.Background(), backend.DataQuery{RefID: "A", JSON: []byte(tt.json)})
+
+			require.NoError(t, res.Error)
+			require.Empty(t, res.Frames)
+		})
+	}
+}
+
+func TestExecutorExecuteBuilderQuery(t *testing.T) {
+	var sent string
+	dsInfo := &models.DatasourceInfo{
+		URL:      "http://influx.example",
+		HTTPMode: "GET",
+		HTTPClient: &http.Client{Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+			sent = req.URL.Query().Get("q")
+			return (&staticRoundTripper{body: `{"results":[{"statement_id":0}]}`, status: http.StatusOK}).RoundTrip(req)
+		})},
+	}
+	executor, err := NewExecutor(context.Background(), nil, dsInfo)
+	require.NoError(t, err)
+
+	res := executor.Execute(context.Background(), backend.DataQuery{RefID: "A", JSON: []byte(`{"measurement": "cpu"}`)})
+
+	require.NoError(t, res.Error)
+	require.Contains(t, sent, `SELECT mean("value") FROM "cpu"`)
+}
+
 func TestExecutorExecuteBadQueryJSON(t *testing.T) {
 	dsInfo := &models.DatasourceInfo{
 		URL:        "http://influx.example",
