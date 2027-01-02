@@ -37,6 +37,18 @@ func Test_healthcheck(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, backend.HealthStatusOk, res.Status)
 	})
+	t.Run("should do successful health check for an empty InfluxQL database", func(t *testing.T) {
+		ds := GetMockDataSource(influxVersionInfluxQL, RoundTripper{
+			Body: `{"results": [{"statement_id": 0}]}`,
+		})
+		res, err := ds.CheckHealth(context.Background(), &backend.CheckHealthRequest{
+			PluginContext: backend.PluginContext{},
+			Headers:       nil,
+		})
+		assert.NoError(t, err)
+		assert.Equal(t, backend.HealthStatusOk, res.Status)
+		assert.Equal(t, "datasource is working. 0 measurements found", res.Message)
+	})
 	t.Run("should fail when version is unknown", func(t *testing.T) {
 		ds := GetMockDataSource("unknown-influx-version", RoundTripper{
 			Body: `{"results": [{"series": [{"columns": ["name"],"name": "measurements","values": [["cpu"],["disk"],["diskio"],["kernel"],["mem"],["processes"],["swap"],["system"]]}],"statement_id": 0}]}`,

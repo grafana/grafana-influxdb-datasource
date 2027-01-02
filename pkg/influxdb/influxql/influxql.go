@@ -18,6 +18,7 @@ import (
 	"github.com/grafana/grafana-plugin-sdk-go/backend"
 	"github.com/grafana/grafana-plugin-sdk-go/backend/log"
 	"github.com/grafana/grafana-plugin-sdk-go/config"
+	"github.com/grafana/grafana-plugin-sdk-go/data"
 )
 
 const (
@@ -56,7 +57,7 @@ func NewExecutor(ctx context.Context, tracer trace.Tracer, dsInfo *models.Dataso
 }
 
 // Execute runs one query and reports any failure in the returned response.
-func (e *Executor) Execute(ctx context.Context, reqQuery backend.DataQuery) backend.DataResponse {
+func (e *Executor) Execute(ctx context.Context, reqQuery backend.DataQuery) (resp backend.DataResponse) {
 	logger := glog.FromContext(ctx)
 
 	query, err := models.QueryParse(reqQuery, logger)
@@ -71,6 +72,16 @@ func (e *Executor) Execute(ctx context.Context, reqQuery backend.DataQuery) back
 	query.RawQuery = rawQuery
 
 	logger.Debug("Influxdb query", "raw query", rawQuery)
+
+	// The query inspector reads the executed query from the first frame, so
+	// empty and failed responses need one too.
+	defer func() {
+		if len(resp.Frames) == 0 {
+			frame := data.NewFrame("")
+			frame.Meta = &data.FrameMeta{ExecutedQueryString: rawQuery}
+			resp.Frames = data.Frames{frame}
+		}
+	}()
 
 	request, err := createRequest(ctx, logger, e.dsInfo, rawQuery, query.Policy)
 	if err != nil {
