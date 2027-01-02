@@ -39,7 +39,7 @@ func TestNewQueryDataResponse(t *testing.T) {
 
 			{Name: "utf8", Type: &arrow.StringType{}},
 			{Name: "duration", Type: &arrow.DurationType{}},
-			{Name: "timestamp", Type: &arrow.TimestampType{}},
+			{Name: "timestamp", Type: &arrow.TimestampType{Unit: arrow.Nanosecond}},
 
 			{Name: "item", Type: arrow.ListOf(&arrow.StringType{})},
 		},
@@ -62,7 +62,7 @@ func TestNewQueryDataResponse(t *testing.T) {
 
 		newJSONArray(`["foo", "bar", "baz"]`, &arrow.StringType{}),
 		newJSONArray(`[0, 1, -2]`, &arrow.DurationType{}),
-		newJSONArray(`[0, 1, 2]`, &arrow.TimestampType{}),
+		newJSONArray(`[0, 1, 2]`, &arrow.TimestampType{Unit: arrow.Nanosecond}),
 
 		newJSONArray(`[["test", "test1", "test2"],[],[]]`, arrow.ListOf(&arrow.StringType{})),
 	}
@@ -488,7 +488,7 @@ func TestCopyData_Timestamp(t *testing.T) {
 	start, _ := time.Parse(time.RFC3339, "2023-01-01T01:01:01Z")
 
 	field := data.NewField("field", nil, []time.Time{})
-	builder := array.NewTimestampBuilder(memory.DefaultAllocator, &arrow.TimestampType{})
+	builder := array.NewTimestampBuilder(memory.DefaultAllocator, &arrow.TimestampType{Unit: arrow.Nanosecond})
 	builder.Append(arrow.Timestamp(start.Add(time.Hour).UnixNano()))
 	builder.Append(arrow.Timestamp(start.Add(2 * time.Hour).UnixNano()))
 	builder.Append(arrow.Timestamp(start.Add(3 * time.Hour).UnixNano()))
@@ -499,7 +499,7 @@ func TestCopyData_Timestamp(t *testing.T) {
 	assert.Equal(t, start.Add(3*time.Hour), field.CopyAt(2))
 
 	field = data.NewField("field", nil, []*time.Time{})
-	builder = array.NewTimestampBuilder(memory.DefaultAllocator, &arrow.TimestampType{})
+	builder = array.NewTimestampBuilder(memory.DefaultAllocator, &arrow.TimestampType{Unit: arrow.Nanosecond})
 	builder.Append(arrow.Timestamp(start.Add(time.Hour).UnixNano()))
 	builder.AppendNull()
 	builder.Append(arrow.Timestamp(start.Add(3 * time.Hour).UnixNano()))
@@ -508,6 +508,37 @@ func TestCopyData_Timestamp(t *testing.T) {
 	assert.Equal(t, start.Add(time.Hour), *field.CopyAt(0).(*time.Time))
 	assert.Equal(t, (*time.Time)(nil), field.CopyAt(1))
 	assert.Equal(t, start.Add(3*time.Hour), *field.CopyAt(2).(*time.Time))
+}
+
+func TestCopyData_TimestampUnits(t *testing.T) {
+	want := time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)
+
+	tests := []struct {
+		unit  arrow.TimeUnit
+		value arrow.Timestamp
+	}{
+		{unit: arrow.Second, value: 1767225600},
+		{unit: arrow.Millisecond, value: 1767225600000},
+		{unit: arrow.Microsecond, value: 1767225600000000},
+		{unit: arrow.Nanosecond, value: 1767225600000000000},
+	}
+	for _, tt := range tests {
+		t.Run(tt.unit.String(), func(t *testing.T) {
+			builder := array.NewTimestampBuilder(memory.DefaultAllocator, &arrow.TimestampType{Unit: tt.unit, TimeZone: "UTC"})
+			builder.Append(tt.value)
+			field := data.NewField("field", nil, []time.Time{})
+			err := copyData(field, builder.NewArray())
+			assert.NoError(t, err)
+			assert.Equal(t, []time.Time{want}, extractFieldValues[time.Time](t, field))
+
+			builder.Append(tt.value)
+			builder.AppendNull()
+			field = data.NewField("field", nil, []*time.Time{})
+			err = copyData(field, builder.NewArray())
+			assert.NoError(t, err)
+			assert.Equal(t, []*time.Time{&want, nil}, extractFieldValues[*time.Time](t, field))
+		})
+	}
 }
 
 func TestCopyData_Boolean(t *testing.T) {

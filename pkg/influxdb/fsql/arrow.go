@@ -196,6 +196,7 @@ func copyData(field *data.Field, col arrow.Array) (err error) {
 	switch col.DataType().ID() {
 	case arrow.TIMESTAMP:
 		v := array.NewTimestampData(colData)
+		unit := col.DataType().(*arrow.TimestampType).Unit
 		for i := 0; i < v.Len(); i++ {
 			if field.Nullable() {
 				if v.IsNull(i) {
@@ -203,11 +204,11 @@ func copyData(field *data.Field, col arrow.Array) (err error) {
 					field.Append(t)
 					continue
 				}
-				t := v.Value(i).ToTime(arrow.Nanosecond)
+				t := v.Value(i).ToTime(unit)
 				field.Append(&t)
 				continue
 			}
-			field.Append(v.Value(i).ToTime(arrow.Nanosecond))
+			field.Append(v.Value(i).ToTime(unit))
 		}
 	case arrow.DENSE_UNION:
 		v := array.NewDenseUnionData(colData)
