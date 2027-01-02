@@ -112,12 +112,12 @@ describe('InfluxDataSource', () => {
       expect(ds.filterQuery({ refId: 'A' })).toBe(false);
       expect(ds.filterQuery({ refId: 'A', query: '', measurement: '' })).toBe(false);
       expect(ds.filterQuery({ refId: 'A', rawQuery: true, query: '' })).toBe(false);
+      expect(ds.filterQuery({ refId: 'A', rawQuery: true, query: '', measurement: 'cpu' })).toBe(false);
       expect(ds.filterQuery({ refId: 'A', rawQuery: false, query: 'SELECT * FROM cpu' })).toBe(false);
     });
 
     it('should run builder queries with a measurement', () => {
       expect(ds.filterQuery({ refId: 'A', measurement: 'cpu' })).toBe(true);
-      expect(ds.filterQuery({ refId: 'A', rawQuery: true, query: '', measurement: 'cpu' })).toBe(true);
     });
 
     it('should run raw queries with a query', () => {

@@ -64,6 +64,12 @@ func (e *Executor) Execute(ctx context.Context, reqQuery backend.DataQuery) back
 		return backend.DataResponse{Error: err, ErrorSource: backend.ErrorSourceDownstream}
 	}
 
+	// There is nothing to run without raw text in raw mode or a measurement in builder mode.
+	// Keep in sync with filterQuery in src/datasource.ts, which alert rules and API requests bypass.
+	if (query.UseRawQuery && query.RawQuery == "") || (!query.UseRawQuery && query.Measurement == "") {
+		return backend.DataResponse{}
+	}
+
 	// Build never returns an error and reads the time range from Queries[0].
 	rawQuery, _ := query.Build(&backend.QueryDataRequest{Queries: []backend.DataQuery{reqQuery}})
 

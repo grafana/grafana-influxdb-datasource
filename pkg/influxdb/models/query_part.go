@@ -2,6 +2,7 @@ package models
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/grafana/grafana-plugin-sdk-go/backend"
@@ -17,12 +18,14 @@ type DefinitionParameters struct {
 type QueryDefinition struct {
 	Renderer func(query *Query, queryContext *backend.QueryDataRequest, part *QueryPart, innerExpr string) string
 	Params   []DefinitionParameters
+	// Defaults mirrors defaultParams in src/query_part.ts.
+	Defaults []string
 }
 
 func init() {
 	renders = make(map[string]QueryDefinition)
 
-	renders["field"] = QueryDefinition{Renderer: fieldRenderer}
+	renders["field"] = QueryDefinition{Renderer: fieldRenderer, Defaults: []string{"value"}}
 
 	renders["spread"] = QueryDefinition{Renderer: functionRenderer}
 	renders["count"] = QueryDefinition{Renderer: functionRenderer}
@@ -38,42 +41,51 @@ func init() {
 	renders["holt_winters"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "number", Type: "number"}, {Name: "season", Type: "number"}},
+		Defaults: []string{"10", "2"},
 	}
 	renders["holt_winters_with_fit"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "number", Type: "number"}, {Name: "season", Type: "number"}},
+		Defaults: []string{"10", "2"},
 	}
 
 	renders["derivative"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "duration", Type: "interval"}},
+		Defaults: []string{"10s"},
 	}
 
 	renders["non_negative_derivative"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "duration", Type: "interval"}},
+		Defaults: []string{"10s"},
 	}
 	renders["difference"] = QueryDefinition{Renderer: functionRenderer}
 	renders["moving_average"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "window", Type: "number"}},
+		Defaults: []string{"10"},
 	}
 	renders["stddev"] = QueryDefinition{Renderer: functionRenderer}
 	renders["time"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "interval", Type: "time"}, {Name: "offset", Type: "time"}},
+		Defaults: []string{"$__interval"},
 	}
 	renders["fill"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "fill", Type: "string"}},
+		Defaults: []string{"null"},
 	}
 	renders["elapsed"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "duration", Type: "interval"}},
+		Defaults: []string{"10s"},
 	}
 	renders["bottom"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "count", Type: "int"}},
+		Defaults: []string{"3"},
 	}
 
 	renders["first"] = QueryDefinition{Renderer: functionRenderer}
@@ -83,18 +95,21 @@ func init() {
 	renders["percentile"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "nth", Type: "int"}},
+		Defaults: []string{"95"},
 	}
 	renders["top"] = QueryDefinition{
 		Renderer: functionRenderer,
 		Params:   []DefinitionParameters{{Name: "count", Type: "int"}},
+		Defaults: []string{"3"},
 	}
 	renders["tag"] = QueryDefinition{
 		Renderer: fieldRenderer,
 		Params:   []DefinitionParameters{{Name: "tag", Type: "string"}},
+		Defaults: []string{"tag"},
 	}
 
-	renders["math"] = QueryDefinition{Renderer: suffixRenderer}
-	renders["alias"] = QueryDefinition{Renderer: aliasRenderer}
+	renders["math"] = QueryDefinition{Renderer: suffixRenderer, Defaults: []string{" / 100"}}
+	renders["alias"] = QueryDefinition{Renderer: aliasRenderer, Defaults: []string{"alias"}}
 }
 
 func fieldRenderer(query *Query, queryContext *backend.QueryDataRequest, part *QueryPart, innerExpr string) string {
@@ -141,10 +156,16 @@ func aliasRenderer(query *Query, queryContext *backend.QueryDataRequest, part *Q
 	return fmt.Sprintf(`%s AS "%s"`, innerExpr, part.Params[0])
 }
 
+// NewQueryPart applies the default params of the type when params is nil. Empty params are kept.
 func NewQueryPart(typ string, params []string) (*QueryPart, error) {
 	def, exist := renders[typ]
 	if !exist {
 		return nil, fmt.Errorf("missing query definition for %q", typ)
+	}
+
+	if params == nil {
+		// Parts can change their params while rendering, so they must not share the defaults.
+		params = slices.Clone(def.Defaults)
 	}
 
 	return &QueryPart{

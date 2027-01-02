@@ -174,8 +174,8 @@ export default class InfluxDatasource extends DataSourceWithBackend<InfluxQuery,
     if (this.version === InfluxVersion.SQL) {
       return !!query.rawSql;
     }
-    // The backend runs the raw query only when it is set and otherwise builds one from the measurement.
-    return (!!query.rawQuery && !!query.query) || !!query.measurement;
+    // A raw query needs text and a builder query needs a measurement.
+    return query.rawQuery ? !!query.query : !!query.measurement;
   }
 
   applyTemplateVariables(
