@@ -226,7 +226,7 @@ function getTableCols(dfs: DataFrame[], table: TableModel, target: InfluxQuery):
 }
 
 function getTableRows(dfs: DataFrame[], table: TableModel, labels: string[]): TableModel {
-  const values = dfs[0].fields[0].values;
+  const values = dfs[0].fields[0]?.values ?? [];
 
   for (let i = 0; i < values.length; i++) {
     const time = values[i];

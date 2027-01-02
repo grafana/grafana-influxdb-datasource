@@ -93,13 +93,12 @@ func CheckInfluxQLHealth(ctx context.Context, dsInfo *models.DatasourceInfo, req
 			return getHealthCheckMessage(logger, "error reading influxDB", res.Error)
 		}
 
-		if len(res.Frames) == 0 {
+		// An empty database returns a frame without fields.
+		if len(res.Frames) == 0 || len(res.Frames[0].Fields) == 0 {
 			return getHealthCheckMessage(logger, "0 measurements found", nil)
 		}
 
-		if len(res.Frames) > 0 && len(res.Frames[0].Fields) > 0 {
-			return getHealthCheckMessage(logger, fmt.Sprintf("%d measurements found", res.Frames[0].Fields[0].Len()), nil)
-		}
+		return getHealthCheckMessage(logger, fmt.Sprintf("%d measurements found", res.Frames[0].Fields[0].Len()), nil)
 	}
 
 	return getHealthCheckMessage(logger, "", errors.New("error connecting influxDB influxQL"))

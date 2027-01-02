@@ -380,6 +380,24 @@ describe('influxdb response parser', () => {
       expect(response[1].tags?.[0]).toBe('cbfa07e0e3bb 2');
       expect(response[1].tags?.[1]).toBe('/var/log/host/install.log 2');
     });
+
+    it('should return no annotations for a frame without fields', async () => {
+      const emptyResponse = {
+        data: {
+          results: {
+            metricFindQuery: {
+              status: 200,
+              frames: [
+                { schema: { meta: { executedQueryString: annotation.query }, fields: [] }, data: { values: [] } },
+              ],
+            },
+          },
+        },
+      } as unknown as FetchResponse;
+      const target: InfluxQuery = { refId: 'metricFindQuery', query: annotation.query, rawQuery: true };
+
+      expect(await new ResponseParser().transformAnnotationResponse(annotation, emptyResponse, target)).toEqual([]);
+    });
   });
 });
 

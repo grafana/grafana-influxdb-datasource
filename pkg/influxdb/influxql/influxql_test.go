@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -95,6 +96,101 @@ func TestExecutorExecute(t *testing.T) {
 
 	require.NoError(t, res.Error)
 	require.NotEmpty(t, res.Frames)
+}
+
+func TestExecutorExecuteAlwaysReportsExecutedQuery(t *testing.T) {
+	respond := func(status int, body string) http.RoundTripper {
+		return &staticRoundTripper{body: body, status: status}
+	}
+	tests := []struct {
+		name      string
+		transport http.RoundTripper
+		httpMode  string
+		err       string
+		source    backend.ErrorSource
+		frames    int
+	}{
+		{
+			name:      "data",
+			transport: respond(http.StatusOK, `{"results":[{"statement_id":0,"series":[{"name":"cpu","columns":["time","mean","max"],"values":[[1622505600000,1,2]]}]}]}`),
+			frames:    2,
+		},
+		{
+			name:      "empty result",
+			transport: respond(http.StatusOK, `{"results":[{"statement_id":0}]}`),
+			frames:    1,
+		},
+		{
+			name:      "statement error",
+			transport: respond(http.StatusOK, `{"results":[{"statement_id":0,"error":"field type conflict"}]}`),
+			err:       "field type conflict",
+			source:    backend.ErrorSourceDownstream,
+			frames:    1,
+		},
+		{
+			name:      "HTTP error",
+			transport: respond(http.StatusInternalServerError, `{"error":"engine is closed"}`),
+			err:       "InfluxDB returned error: engine is closed",
+			source:    backend.ErrorSourceFromHTTPStatus(http.StatusInternalServerError),
+			frames:    1,
+		},
+		{
+			name: "transport failure",
+			transport: roundTripperFunc(func(*http.Request) (*http.Response, error) {
+				return nil, errors.New("connection refused")
+			}),
+			err:    "connection refused",
+			source: backend.ErrorSourceDownstream,
+			frames: 1,
+		},
+		{
+			name:     "invalid request",
+			httpMode: "PUT",
+			err:      ErrInvalidHttpMode.Error(),
+			source:   backend.ErrorSourceDownstream,
+			frames:   1,
+		},
+	}
+
+	for parser, toggles := range map[string]string{"buffered": "", "streaming": "influxqlStreamingParser"} {
+		for _, tt := range tests {
+			t.Run(parser+"/"+tt.name, func(t *testing.T) {
+				ctx := config.WithGrafanaConfig(context.Background(), config.NewGrafanaCfg(map[string]string{
+					"GF_INSTANCE_FEATURE_TOGGLES_ENABLE": toggles,
+				}))
+				httpMode := tt.httpMode
+				if httpMode == "" {
+					httpMode = "POST"
+				}
+				executor, err := NewExecutor(ctx, nil, &models.DatasourceInfo{
+					URL:        "http://influx.example",
+					HTTPMode:   httpMode,
+					HTTPClient: &http.Client{Transport: tt.transport},
+				})
+				require.NoError(t, err)
+
+				res := executor.Execute(ctx, backend.DataQuery{
+					RefID:     "A",
+					Interval:  10 * time.Second,
+					TimeRange: backend.TimeRange{From: time.UnixMilli(1000), To: time.UnixMilli(2000)},
+					JSON:      []byte(`{"query": "SELECT mean(value), max(value) FROM cpu WHERE $timeFilter GROUP BY time($__interval)", "rawQuery": true}`),
+				})
+
+				if tt.err == "" {
+					require.NoError(t, res.Error)
+				} else {
+					require.ErrorContains(t, res.Error, tt.err)
+				}
+				require.Equal(t, tt.source, res.ErrorSource)
+				require.Zero(t, res.Status)
+				require.Len(t, res.Frames, tt.frames)
+				require.NotNil(t, res.Frames[0].Meta)
+				require.Equal(t,
+					"SELECT mean(value), max(value) FROM cpu WHERE time >= 1000ms and time <= 2000ms GROUP BY time(10s)",
+					res.Frames[0].Meta.ExecutedQueryString)
+			})
+		}
+	}
 }
 
 func TestExecutorExecuteBadQueryJSON(t *testing.T) {
